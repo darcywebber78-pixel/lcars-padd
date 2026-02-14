@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCARS PADD — Training Metrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #FF9900;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* LCARS Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #FF9900 0%, #FF9900 40%, transparent 40%);
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 3px;
+        }
+
+        .header-status {
+            color: #FF9900;
+            font-size: 14px;
+        }
+
+        /* Main Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            height: calc(100vh - 100px);
+        }
+
+        /* Panels */
+        .panel {
+            border: 2px solid #FF9900;
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(255, 153, 0, 0.05);
+        }
+
+        .panel-title {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #FF9900;
+            padding-bottom: 10px;
+        }
+
+        /* Metrics */
+        .metric {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 153, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #CC6600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF9900;
+            margin-top: 5px;
+        }
+
+        .metric-unit {
+            font-size: 14px;
+            color: #CC6600;
+        }
+
+        /* Warp Dial */
+        .warp-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            margin: 20px 0;
+        }
+
+        .warp-dial {
+            width: 180px;
+            height: 180px;
+            border: 4px solid #FF9900;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .warp-progress {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 188px;
+            height: 188px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: #00CCFF;
+            border-right-color: #00CCFF;
+            transform: rotate(45deg);
+        }
+
+        .warp-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FF9900;
+        }
+
+        .warp-label {
+            font-size: 12px;
+            color: #CC6600;
+            text-transform: uppercase;
+        }
+
+        /* Starfield (Ride Map) */
+        .starfield {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Log */
+        .log-entry {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(255, 153, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .log-time {
+            color: #CC6600;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 40px;
+            background: linear-gradient(90deg, transparent 0%, transparent 60%, #FF9900 60%, #FF9900 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 30px;
+        }
+
+        .footer-text {
+            color: #000;
+            font-weight: bold;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="header-title">LCARS PADD — TRAINING METRICS</span>
+        <span class="header-status">CONNECTED TO STRAVA</span>
+    </div>
+
+    <div class="grid">
+        <!-- Left Panel: Key Metrics -->
+        <div class="panel">
+            <div class="panel-title">Performance Metrics</div>
+            
+            <div class="metric">
+                <div class="metric-label">Current FTP</div>
+                <div class="metric-value">245<span class="metric-unit">W</span></div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Power-to-Weight</div>
+                <div class="metric-value">3.35<span class="metric-unit">W/kg</span></div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Resting Heart Rate</div>
+                <div class="metric-value">54<span class="metric-unit">BPM</span></div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Body Weight</div>
+                <div class="metric-value">73.1<span class="metric-unit">kg</span></div>
+            </div>
+        </div>
+
+        <!-- Center Panel: Warp Speed Dial & Starfield -->
+        <div class="panel">
+            <div class="panel-title">4 W/kg Progress</div>
+            
+            <div class="warp-container">
+                <div class="warp-dial">
+                    <div class="warp-progress"></div>
+                    <div class="warp-value">84%</div>
+                    <div class="warp-label">to 4 W/kg</div>
+                </div>
+            </div>
+
+            <div class="panel-title">Recent Activity Constellation</div>
+            <div class="starfield" id="starfield"></div>
+        </div>
+
+        <!-- Right Panel: Recent Rides Log -->
+        <div class="panel">
+            <div class="panel-title">Recent Rides</div>
+            
+            <div class="log-entry">
+                <span class="log-time">Feb 12</span> — 2×15 Threshold<br>
+                60min @ 220W avg
+            </div>
+
+            <div class="log-entry">
+                <span class="log-time">Feb 10</span> — Commute<br>
+                19.3km easy
+            </div>
+
+            <div class="log-entry">
+                <span class="log-time">Feb 09</span> — Zone 2<br>
+                90min @ 189W
+            </div>
+
+            <div class="log-entry">
+                <span class="log-time">Feb 08</span> — Zone 2<br>
+                90min @ 185W
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span class="footer-text">LIEUTENANT COMMANDER DARCY WEBER • STARDATE 2026.045</span>
+    </div>
+
+    <script>
+        // Generate ride stars
+        const starfield = document.getElementById('starfield');
+        const rides = [
+            { size: 8, color: '#FF9900', x: 20, y: 30 },  // Threshold
+            { size: 5, color: '#00CCFF', x: 50, y: 20 },  // Commute
+            { size: 6, color: '#00CCFF', x: 70, y: 50 },  // Z2
+            { size: 7, color: '#00CCFF', x: 30, y: 70 },  // Z2
+            { size: 4, color: '#CC6600', x: 80, y: 30 },  // Easy
+            { size: 5, color: '#00CCFF', x: 15, y: 55 },  // Z2
+            { size: 6, color: '#00CCFF', x: 60, y: 75 },  // Z2
+            { size: 8, color: '#FF9900', x: 45, y: 45 },  // Threshold
+        ];
+
+        rides.forEach((ride, i) => {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = ride.size + 'px';
+            star.style.height = ride.size + 'px';
+            star.style.background = ride.color;
+            star.style.left = ride.x + '%';
+            star.style.top = ride.y + '%';
+            star.style.animationDelay = (i * 0.5) + 's';
+            star.style.boxShadow = `0 0 ${ride.size * 2}px ${ride.color}`;
+            starfield.appendChild(star);
+        });
+    </script>
+</body>
+</html>
